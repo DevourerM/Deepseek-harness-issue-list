@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Project issues",
+    "description": "Manage shared workspace issues from Start, prioritize work and hand it to an agent with /issue. Data stays on the host, not in the remote repository."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "dsh-project-issues",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "github:DevourerM/Deepseek-harness-issue-list",
+  "type": "module",
+  "description": "Workspace issues for DeepSeek Harness users and agents",
+  "engines": { "dsh": "^0.3.0-rc.4", "node": ">=22.16" },
+  "scripts": { "test": "node --test" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "store.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-sidebar-right", "@deepseek-ai/dsh-client-ui-commands"]
+    }
+  }
+}

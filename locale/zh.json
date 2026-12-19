@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "项目 Issues",
+    "description": "从开始页管理工作区共享的 Issue，按优先级跟进，用 /issue 交给 Agent。数据保存在本机，不同步到远程仓库。"
+  }
+}
