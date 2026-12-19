@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 test('the shipped client registers Start and /issue; selection appends a safe reference only to the original draft', async t => {
-  let module, tab, command, pending, slot, current = { ctx: {} }
+  let module, tab, command, pending, slot, header, current = { ctx: {} }
   const drafts = [], cleanup = []
   globalThis.window = {
     __ModuleLoader__: { load(value) { module = value } },
@@ -28,12 +28,14 @@ test('the shipped client registers Start and /issue; selection appends a safe re
     conversation: { input: { requestDraftInitialization(binding, data) { drafts.push(data); return 'applied' } } },
     sidebarRightTabs: { register(value) { tab = value } },
     commandUi: { register(value) { command = value; return () => {} }, dismiss() {} },
-    slots: { inject(name, fn) { fn() }, register(def) { slot = def } },
+    sidebarRight: {},
+    slots: { inject(name, fn) { fn() }, register(def) { if(def.name==='conversation.session.header.actions') header=def; else slot = def } },
   }
   for (const service of plugin.inject) assert.ok(ctx[service], service)
   plugin.apply(ctx)
   assert.equal(tab.guide[0].title(), 'Issues')
   assert.equal(slot.key, tab.id)
+  assert.equal(header.label(), 'Issues')
   assert.equal(command.name, 'issue')
   const session = { sessionId: 's' }
   const choices = await command.ui.options(session, new AbortController().signal)
