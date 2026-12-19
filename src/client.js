@@ -10,6 +10,7 @@ window.__ModuleLoader__.load({
     const ns = 'projectIssuePanel'
     const strings = {
       zh: {
+        retry:'重试', timeout:'读取超时，请重试。',
         manage:'管理 Issues', quick:'快速查看 Issues', noOpen:'暂无未关闭的 Issue', draft:'请先保存或取消正在编辑的 Issue。',
         name:'Issues', guide:'跟踪项目问题，用 /issue 交给 Agent', missing:'请先在工作区中打开会话。', handoff:'在聊天框输入 /issue，选择此项后发送给 Agent。',
         open:'未关闭', closed:'已关闭', all:'全部', create:'新建 Issue', edit:'编辑', save:'保存', cancel:'取消',
@@ -22,6 +23,7 @@ window.__ModuleLoader__.load({
         loading:'处理中…', failed:'请求失败', discard:'放弃未保存的修改？', confirm:'放弃', keep:'继续编写',
       },
       en: {
+        retry:'Retry', timeout:'Loading timed out.',
         manage:'Manage issues', quick:'Quick view: issues', noOpen:'No open issues', draft:'Save or cancel the current edit first.',
         name:'Issues', guide:'Track issues and assign work with /issue', missing:'Open a session in a workspace first.', handoff:'Type /issue in chat, select this issue and send it to the agent.',
         open:'Open', closed:'Closed', all:'All', create:'New issue', edit:'Edit', save:'Save', cancel:'Cancel',
@@ -287,9 +289,9 @@ window.__ModuleLoader__.load({
       apply(ctx) {
         for (const [language,dict] of Object.entries(strings)) ctx.effect(()=>ctx.locale.register(ns,language,dict))
         const t = ctx.locale.bind(ns)
-        async function request(sessionId,workspaceId,input) {
+        async function request(sessionId,workspaceId,input,signal) {
           const send = window.__DSH_TRANSPORT__?.fetch ?? window.fetch.bind(window)
-          const response = await send('/api/project-issues/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId,workspaceId,...input})})
+          const response = await send('/api/project-issues/run',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId,workspaceId,...input})})
           const result = await response.json()
           if (!response.ok || !result.ok) throw Error(result.error?.message || t('failed'))
           return result.value
